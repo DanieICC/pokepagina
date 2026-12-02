@@ -1,0 +1,98 @@
+/* Home-page mode selector. Shared background is in tema.css. */
+.icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+.menu-container { width: min(760px, calc(100% - 44px)); margin: auto; }
+.menu-heading { text-align: center; padding: 26px 0 22px; }
+.menu-heading h1, .menu-heading .site-logo {
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: clamp(42px, 8vw, 82px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 1px;
+    margin: 0;
+    color: #fff;
+    -webkit-text-stroke: 7px var(--outline);
+    paint-order: stroke fill;
+    text-shadow: 0 7px 0 var(--outline), 4px 7px 0 var(--outline);
+    transform: rotate(-3deg);
+}
+.menu-heading h1 span, .menu-heading .site-logo span { color: #ffe257; margin-right: .08em; }
+.menu-emblem { width: 62px; height: 62px; margin: 14px auto 8px; transform: rotate(10deg); }
+.menu-emblem svg { width: 100%; height: 100%; stroke: var(--outline); stroke-width: 4px; filter: drop-shadow(0 4px 0 var(--outline)); }
+.menu-heading > p { font-family: Impact, 'Arial Black', sans-serif; font-size: 23px; letter-spacing: .7px; margin: 0; -webkit-text-stroke: 3px var(--outline); paint-order: stroke fill; text-shadow: 0 2px 0 var(--outline); }
+.arcade-menu .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; border: 0; margin: 0 0 26px; padding: 0 5px; }
+.arcade-menu .mode-card {
+    --mode-color: #ffce36;
+    display: block;
+    grid-column: auto;
+    padding: 0;
+    border: 3px solid var(--outline);
+    border-radius: 0;
+    background: var(--mode-color);
+    box-shadow: 0 6px 0 var(--outline);
+    transform: skewX(-3deg);
+    position: relative;
+    min-width: 0;
+}
+.arcade-menu .mode-card:last-child { grid-column: 1 / -1; width: calc((100% - 24px) / 2); justify-self: center; }
+.arcade-menu .mode-card:not(.pending) { transition: translate .14s, box-shadow .14s; }
+.arcade-menu .mode-card:not(.pending):hover { translate: 0 -4px; box-shadow: 0 10px 0 var(--outline); }
+.arcade-menu .mode-card:not(.pending):active { translate: 0 3px; box-shadow: 0 3px 0 var(--outline); }
+.arcade-menu .mode-card .mode-link {
+    display: block;
+    color: #fff;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-decoration: none;
+    min-width: 0;
+    font-weight: 400;
+    width: 100%;
+    justify-self: stretch;
+    align-self: stretch;
+}
+.arcade-menu .mode-card .mode-link:hover { background: transparent; }
+.arcade-menu .mode-card .mode-link:focus-visible { outline: 4px solid #fff47a; outline-offset: 7px; }
+.mode-meta { height: 24px; background: var(--outline); color: #dbe8ff; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .5px; }
+.mode-meta svg { width: 13px; height: 13px; }
+.mode-label { display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 9px 12px; border-bottom: 3px solid var(--outline); }
+.mode-label > div { min-width: 0; }
+.mode-icon { width: 52px; height: 52px; flex: none; stroke: var(--outline); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; transform: skewX(3deg) rotate(-8deg); filter: drop-shadow(1px 2px 0 #fff8); }
+.arcade-menu .mode-label h2 { color: #fff; font-family: Impact, 'Arial Black', sans-serif; font-size: 27px; line-height: 1.05; letter-spacing: .3px; margin: 0 0 5px; -webkit-text-stroke: 3px var(--outline); paint-order: stroke fill; text-shadow: 1px 2px 0 var(--outline); }
+.arcade-menu .mode-label p { color: var(--outline); font-size: 12px; line-height: 1.2; font-weight: 750; margin: 0; }
+.mode-landscape { height: 83px; background-color: #3c9472; background-image: var(--mode-art); background-size: cover; background-repeat: no-repeat; background-position: center var(--art-y, 50%); }
+.mode-action { display: flex; align-items: center; justify-content: space-between; padding: 5px 10px; min-height: 27px; color: white; background: #10213bf2; font-size: 10px; font-weight: 800; letter-spacing: .4px; }
+.arcade-menu .mode-silhouette { --mode-color: #67df75; }
+
+.arcade-menu .mode-clues { --mode-color: #57d6ee; }
+
+.arcade-menu .mode-battle { --mode-color: #ff9868; }
+
+.arcade-menu .mode-quiz { --mode-color: #d6a8fc; }
+
+.pending .mode-action { color: #d1dbea; }
+.arcade-menu .skip { color: var(--outline); }
+@media (max-width: 560px) {
+    .menu-container { width: min(380px, calc(100% - 36px)); }
+    .menu-heading { padding: 25px 0 24px; }
+    .menu-heading h1, .menu-heading .site-logo { font-size: clamp(35px, 9.1vw, 48px); -webkit-text-stroke-width: 5px; letter-spacing: 0; }
+    .menu-heading > p { font-size: 19px; }
+    .menu-emblem { width: 52px; height: 52px; }
+    .arcade-menu .mode-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .arcade-menu .mode-card:last-child { grid-column: auto; width: 100%; }
+    .mode-label { padding: 9px 10px; gap: 8px; }
+    .mode-icon { width: 45px; height: 45px; }
+    .arcade-menu .mode-label h2 { font-size: 25px; }
+    .mode-landscape { height: 88px; }
+}
+
+/* Pokémon sprites identify the mode without replacing the illustrated banners. */
+.mode-landscape { position: relative; }
+.scene-pokemon { position: absolute; right: 16px; bottom: -3px; width: 100px; height: 100px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 2px 1px #142d4499); }
+.scene-pokemon.scene-left { left: 18px; right: auto; transform: scaleX(-1); }
+.scene-pokemon.shadow-pokemon { filter: brightness(0) drop-shadow(0 0 3px #fff); }
+.scene-question { position: absolute; right: 114px; top: 13px; font: 900 44px Impact, sans-serif; color: white; -webkit-text-stroke: 2px var(--outline); paint-order: stroke fill; }
+
+.menu-heading .site-logo { display:block; text-decoration:none; }

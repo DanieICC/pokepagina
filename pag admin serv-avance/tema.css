@@ -1,0 +1,128 @@
+/* Shared Pokémon world background and motion preferences. */
+.pokemon-world {
+    --outline: #10213b;
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    display: flow-root;
+    color: #fff;
+    background: #d9e5d9;
+}
+.pokemon-world::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(#e8efdf80, #e8efdfa8), url('recursos/mapa-kanto.png') center / cover no-repeat;
+    pointer-events: none;
+}
+.pokemon-world::after {
+    content: '';
+    position: fixed;
+    inset: -320px -40px;
+    z-index: -1;
+    background: url('recursos/menu-pattern.svg') repeat;
+    background-size: 160px 160px;
+    pointer-events: none;
+    animation: drifting-pokeballs 32s linear infinite;
+    will-change: transform;
+}
+@keyframes drifting-pokeballs {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(15px, 80px); }
+    50% { transform: translate(0, 160px); }
+    75% { transform: translate(-15px, 240px); }
+    100% { transform: translate(0, 320px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pokemon-world::after { animation: none; will-change: auto; }
+}
+/* Interior activities are expanded versions of the home mode cards. */
+.section-page { --mode-color:#ffce36; color:white; }
+.theme-silhouette { --mode-color:#67df75; }
+.theme-clues { --mode-color:#57d6ee; }
+.theme-battle { --mode-color:#ff9868; }
+.theme-quiz { --mode-color:#d6a8fc; }
+.play-container { width:min(680px,calc(100% - 44px)); margin:auto; }
+.section-page .menu-heading { padding-bottom:8px; }
+.section-page .menu-heading .site-logo { font-size:clamp(38px,7vw,66px); }
+.section-page .menu-emblem { width:46px; height:46px; margin-top:12px; }
+.play-nav { display:flex; gap:9px; margin:8px 0 22px; }
+.play-nav a { color:white; background:var(--outline); border:2px solid var(--outline); padding:8px 16px; font-size:12px; font-weight:800; text-decoration:none; transform:skewX(-3deg); box-shadow:0 3px 0 #10213b55; }
+.play-nav a[aria-current=page],.play-nav a:hover { color:var(--outline); background:var(--mode-color); }
+.play-card { border:3px solid var(--outline); box-shadow:0 6px 0 var(--outline); background:#233f59; transform:skewX(-1.5deg); margin-bottom:22px; }
+.play-meta { background:var(--outline); color:#dbe8ff; font-size:10px; font-weight:800; letter-spacing:.5px; padding:6px 14px; }
+.play-heading { display:flex; align-items:center; gap:13px; padding:12px 16px; background:var(--mode-color); border-bottom:3px solid var(--outline); }
+.play-heading svg { width:55px; height:55px; flex:none; stroke:var(--outline); stroke-width:3.5px; stroke-linecap:round; stroke-linejoin:round; transform:rotate(-8deg); }
+.play-heading h1 { margin:0 0 5px; color:white; text-transform:uppercase; font:400 clamp(25px,4vw,34px)/1.08 Impact,'Arial Black',sans-serif; letter-spacing:.3px; -webkit-text-stroke:3px var(--outline); paint-order:stroke fill; text-shadow:1px 2px 0 var(--outline); }
+.play-heading p { margin:0; font-size:12px; line-height:1.35; color:var(--outline); font-weight:750; }
+.play-content { padding:18px; transform:skewX(1.5deg); }
+.section-page label { font-size:14px; font-weight:800; }
+.section-page input { border:2px solid var(--outline); border-radius:0; min-height:47px; background:#f9fcff; color:var(--outline); }
+.section-page input:disabled { background:#d4dce3; }
+.section-page .button { background:var(--mode-color); color:var(--outline); border:2px solid var(--outline); border-radius:0; box-shadow:0 3px 0 var(--outline); min-height:46px; font-size:13px; font-weight:850; }
+.section-page .button:hover:not(:disabled) { background:var(--mode-color); filter:brightness(1.08); }
+.section-page .button.secondary { background:#10213b; color:white; border-color:#8cabc5; }
+.section-page .button.secondary:hover:not(:disabled) { background:#1b3350; }
+.section-page .hint { color:#d7e4ee; font-size:12px; }
+.section-page .examples { color:#d7e4ee; gap:7px; }
+.section-page .chip { color:var(--outline); background:#fff0b3; border:2px solid var(--outline); padding:6px 9px; font-size:12px; }
+.section-page .status { color:white; background:#10213b; border:1px solid #7190a6; padding:9px 11px; margin-top:15px; font-size:13px; }
+.section-page .status:empty { border:0; padding:0; margin:0; }
+.section-page .status[data-tone=error] { background:#fce3e3; color:#861d2a; border-color:#e9868a; }
+.section-page .status[data-tone=success] { background:#dff4df; color:#185e2d; border-color:#70b879; }
+.section-page .empty { color:#dce7f0; padding:26px 10px 8px; }
+.section-page .empty h2 { color:white; font-size:18px; }
+.section-page .pokemon-card { border-top:2px solid #81a2ba; margin-top:18px; }
+.section-page .pokemon-card h2 { color:white; font:400 30px Impact,'Arial Black',sans-serif; text-transform:uppercase; letter-spacing:.5px; }
+.section-page .pokemon-card .eyebrow { color:#d7e4ee; }
+.section-page .sprite-stage { min-height:190px; border:3px solid var(--outline); border-radius:0; background:radial-gradient(ellipse at center,#faf6d6 0 30%,#e7d690 31% 34%,#eee0a5 35%); }
+.section-page .sprite-stage .hint { color:var(--outline); }
+.section-page .types .type { border:2px solid var(--outline); border-radius:0; background:#d6eabd; color:#223e25; font-weight:800; }
+.section-page .stats { border-top:0; gap:8px; }
+.section-page .stats > div { background:#10213b; border:1px solid #7d9caf; padding:9px; }
+.section-page .stats dt { color:#ccdae5; font-size:11px; }
+.section-page .stats dd { color:var(--mode-color); font-size:16px; }
+.section-page .game-top { margin-bottom:12px; }
+.section-page .game-top .eyebrow { font:700 10px 'Segoe UI',sans-serif; color:#dbe8ff; text-transform:uppercase; margin:0; }
+.section-page .score { background:var(--outline); color:var(--mode-color); border:1px solid #82a0b7; padding:5px 9px; font-size:12px; }
+.section-page .game-stage { min-height:225px; background:repeating-conic-gradient(from 5deg at 50% 50%,#9be2ac 0deg 20deg,#79c893 20deg 40deg); }
+.section-page .game-stage img { width:220px; height:220px; }
+.section-page .stage-placeholder { color:#173546; }
+.section-page .stage-placeholder strong { font-family:Impact,sans-serif; font-size:60px; color:#fff; -webkit-text-stroke:2px var(--outline); paint-order:stroke fill; }
+.section-page .game-tools { margin-top:13px; }
+.section-page .game-help { border:2px solid var(--outline); background:#183149; color:#dae6f0; padding:9px 14px; margin:0 0 20px; font-size:12px; }
+.section-page .game-help summary { color:white; font-weight:800; }
+.pending-art { height:110px; background-image:var(--mode-art); background-position:center var(--art-y,50%); background-size:cover; border-bottom:3px solid var(--outline); display:flex; justify-content:center; }
+.pending-art img { width:115px; height:115px; image-rendering:pixelated; }
+.section-page .play-content > p { font-size:14px; }
+.section-page .skip { color:var(--outline); }
+@media(max-width:640px) {
+    .play-container { width:calc(100% - 36px); }
+    .section-page .menu-heading .site-logo { font-size:clamp(33px,9vw,48px); }
+    .play-nav { gap:6px; }
+    .play-nav a { padding:7px 11px; font-size:11px; }
+    .play-heading { gap:8px; padding:10px; }
+    .play-heading svg { width:40px; height:40px; }
+    .play-heading h1 { font-size:25px; }
+    .play-heading p { font-size:11px; }
+    .play-content { padding:13px; }
+    .section-page .game-stage { min-height:195px; }
+    .section-page .game-stage img { width:190px; height:190px; }
+    .section-page .game-tools .button { flex-grow:1; }
+    .section-page .stats { gap:5px; }
+    .section-page .stats > div { padding:7px; }
+    .section-page .stats dd { font-size:14px; }
+    .section-page .actions .button { width:100%; }
+}
+@media(max-width:640px) {
+    .play-card { transform:skewX(-.65deg); }
+    .play-content { transform:skewX(.65deg); }
+}
+
+/* Original maps supplied by the user, shared by menu cards and interior banners. */
+.mode-dex, .theme-dex { --mode-art:url('recursos/kanto-localidades.png'); --art-y:68%; }
+.mode-silhouette, .theme-silhouette { --mode-art:url('recursos/mapa-kanto.png'); --art-y:24%; }
+.mode-clues, .theme-clues { --mode-art:url('recursos/kanto-relieve.jpg'); --art-y:40%; }
+.mode-battle, .theme-battle { --mode-art:url('recursos/kanto-clasico.webp'); --art-y:24%; }
+.mode-quiz, .theme-quiz { --mode-art:url('recursos/kanto-panoramico.webp'); --art-y:50%; }

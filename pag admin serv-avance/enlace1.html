@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17394c">
+    <meta name="description" content="Busca Pokémon y consulta sus tipos, habilidades y estadísticas.">
+    <title>Pokédex · Poké Estación</title>
+    <link rel="stylesheet" href="diseño.css">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="mejoras.css">
+    <script src="api.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="tema.js" defer></script>
+</head>
+<body class="pokemon-world section-page theme-dex">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="icon-dex" viewBox="0 0 64 64"><path d="M13 8h37v48H13z" fill="#ee4545"/><path d="M20 29h24v18H20z" fill="#b2eaff"/><circle cx="23" cy="18" r="5" fill="#58d5ff"/><path d="M30 19h12M23 52h8" fill="none"/></symbol>
+    <symbol id="icon-ball" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="white"/><path d="M7 32a25 25 0 0 1 50 0z" fill="#fa5b4d"/><path d="M7 32h50"/><circle cx="32" cy="32" r="9" fill="white"/></symbol>
+</defs></svg>
+<div class="play-container">
+    <header class="menu-heading">
+        <a class="site-logo" href="index.html" aria-label="Poké Estación, volver al menú"><span>POKÉ</span> ESTACIÓN</a>
+        <button class="menu-emblem pattern-toggle" type="button" data-pattern-toggle aria-pressed="true" aria-label="Desactivar patrón de Poké Balls"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-ball"/></svg></button>
+    </header>
+    <nav class="play-nav" aria-label="Navegación principal">
+        <a href="index.html">← Menú</a><a href="enlace1.html" aria-current="page">Pokédex</a><a href="enlace2.html">Siluetas</a><a href="enlace3.html">Pistas</a><a href="enlace4.html">Batalla</a><a href="enlace5.html">Quiz</a>
+    </nav>
+    <main id="contenido">
+        <section class="play-card" aria-labelledby="game-title">
+            <div class="play-meta">CONSULTA LIBRE</div>
+            <div class="play-heading"><svg aria-hidden="true"><use href="#icon-dex"/></svg><div><h1 id="game-title">Pokédex</h1><p>Busca por nombre o número.</p></div></div>
+            <div class="play-content">
+                <form id="searchForm" novalidate>
+                    <label for="pokemonInput">Nombre o número de Pokémon</label>
+                    <div class="search-row"><input id="pokemonInput" name="pokemon" type="text" placeholder="Ej. pikachu o 25" autocomplete="off" maxlength="60" list="pokemonSuggestions" aria-describedby="searchHint"><button class="button" type="submit">Buscar</button></div>
+                    <datalist id="pokemonSuggestions"></datalist>
+                    <p class="hint" id="searchHint">Puedes escribir en mayúsculas o minúsculas. Al ingresar letras aparecerán sugerencias.</p>
+                </form>
+                <div class="examples"><span>Prueba con</span><button class="chip" type="button" data-search="bulbasaur">Bulbasaur</button><button class="chip" type="button" data-search="charmander">Charmander</button><button class="chip" type="button" data-search="squirtle">Squirtle</button></div>
+                <p class="status" id="searchStatus" role="status" aria-live="polite"></p>
+                <button class="button secondary" id="retrySearch" type="button" hidden>Reintentar búsqueda</button>
+                <div id="resultado" aria-busy="false"><div class="empty"><span class="ball-mark" aria-hidden="true"></span><h2>Busca tu primer Pokémon</h2><p>Por ejemplo, Eevee o el número 133.</p></div></div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

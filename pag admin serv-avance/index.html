@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#376275">
+    <meta name="description" content="Consulta la Pokédex y juega con Pokémon de distintas generaciones.">
+    <title>Poké Estación · Menú</title>
+    <link rel="stylesheet" href="diseño.css">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="mejoras.css">
+    <script src="tema.js" defer></script>
+</head>
+<body class="pokemon-world arcade-menu">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="icon-dex" viewBox="0 0 64 64"><path d="M13 8h37v48H13z" fill="#ee4545"/><path d="M20 29h24v18H20z" fill="#b2eaff"/><circle cx="23" cy="18" r="5" fill="#58d5ff"/><path d="M30 19h12M23 52h8" fill="none"/></symbol>
+    <symbol id="icon-ball" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="white"/><path d="M7 32a25 25 0 0 1 50 0z" fill="#fa5b4d"/><path d="M7 32h50"/><circle cx="32" cy="32" r="9" fill="white"/></symbol>
+    <symbol id="icon-clue" viewBox="0 0 64 64"><circle cx="27" cy="26" r="19" fill="#adf1e7"/><path d="m42 42 14 14" stroke="currentColor" stroke-width="10"/><path d="M20 21c0-10 18-10 16 0-1 5-9 4-9 10" fill="none"/><circle cx="27" cy="37" r="1"/></symbol>
+    <symbol id="icon-battle" viewBox="0 0 64 64"><path d="m9 7 14 4 29 36-9 7L14 20z" fill="#e1edff"/><path d="m55 7-14 4L12 47l9 7 29-34z" fill="#fff"/><path d="m7 41 16 15m34-15L41 56" stroke="#ffe263" stroke-width="8"/></symbol>
+    <symbol id="icon-quiz" viewBox="0 0 64 64"><path d="M13 7h38v50H13z" fill="#fff5bc"/><path d="m20 20 4 4 7-8m-11 20 4 4 7-8m5-10h9m-9 16h9M20 49h25" fill="none"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor" stroke="none"/><path d="M8 10V6a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+</defs></svg>
+<main id="contenido" class="menu-container">
+    <header class="menu-heading">
+        <h1><span>POKÉ</span> ESTACIÓN</h1>
+        <button class="menu-emblem pattern-toggle" type="button" data-pattern-toggle aria-pressed="true" aria-label="Desactivar patrón de Poké Balls"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-ball"/></svg></button>
+        <p>¿QUÉ VAS A JUGAR HOY?</p>
+    </header>
+    <section aria-label="Actividades" class="mode-grid botones">
+        <article class="activity mode-card mode-dex">
+            <a href="enlace1.html" class="mode-link" aria-label="Abrir Pokédex. Consulta por nombre o número">
+                <div class="mode-meta"><span>CONSULTA LIBRE</span><span aria-hidden="true">↗</span></div>
+                <div class="mode-label"><svg class="mode-icon" aria-hidden="true"><use href="#icon-dex"/></svg><div><h2>POKÉDEX</h2><p>Busca por nombre o número.</p></div></div>
+                <div class="mode-landscape" aria-hidden="true"><img class="scene-pokemon" src="recursos/pokemon/1.png" alt="" width="96" height="96"></div>
+                <span class="mode-action">ABRIR POKÉDEX <span aria-hidden="true">▶</span></span>
+            </a>
+        </article>
+        <article class="activity mode-card mode-silhouette">
+            <a href="enlace2.html" class="mode-link" aria-label="Jugar a ¿Quién es este Pokémon? Reconoce su silueta">
+                <div class="mode-meta"><span>151 POKÉMON · KANTO</span><span aria-hidden="true">↗</span></div>
+                <div class="mode-label"><svg class="mode-icon" aria-hidden="true"><use href="#icon-ball"/></svg><div><h2>¿QUIÉN ES?</h2><p>Reconoce al Pokémon por su silueta.</p></div></div>
+                <div class="mode-landscape" aria-hidden="true"><img class="scene-pokemon shadow-pokemon" src="recursos/pokemon/25.png" alt="" width="96" height="96"><span class="scene-question">?</span></div>
+                <span class="mode-action">JUGAR <span aria-hidden="true">▶</span></span>
+            </a>
+        </article>
+        <article class="activity mode-card mode-clues">
+            <a href="enlace3.html" class="mode-link" aria-label="Adivinar Pokémon mediante pistas">
+                <div class="mode-meta"><span>JUEGO DE PISTAS</span><span aria-hidden="true">↗</span></div>
+                <div class="mode-label"><svg class="mode-icon" aria-hidden="true"><use href="#icon-clue"/></svg><div><h2>POR PISTAS</h2><p>Compara datos hasta descubrirlo.</p></div></div>
+                <div class="mode-landscape" aria-hidden="true"><img class="scene-pokemon" src="recursos/pokemon/133.png" alt="" width="96" height="96"></div>
+                <span class="mode-action">JUGAR <span aria-hidden="true">▶</span></span>
+            </a>
+        </article>
+        <article class="activity mode-card mode-battle">
+            <a href="enlace4.html" class="mode-link" aria-label="Jugar una batalla Pokémon contra la computadora">
+                <div class="mode-meta"><span>COMBATE 3 VS 3</span><span aria-hidden="true">↗</span></div>
+                <div class="mode-label"><svg class="mode-icon" aria-hidden="true"><use href="#icon-battle"/></svg><div><h2>BATALLA</h2><p>Forma tu equipo y combate contra la IA.</p></div></div>
+                <div class="mode-landscape" aria-hidden="true"><img class="scene-pokemon scene-left" src="recursos/pokemon/6.png" alt="" width="96" height="96"><img class="scene-pokemon" src="recursos/pokemon/9.png" alt="" width="96" height="96"></div>
+                <span class="mode-action">COMBATIR <span aria-hidden="true">▶</span></span>
+            </a>
+        </article>
+        <article class="activity mode-card mode-quiz">
+            <a href="enlace5.html" class="mode-link" aria-label="Jugar el Pokémon Quiz">
+                <div class="mode-meta"><span>20 PREGUNTAS · 5 POR PARTIDA</span><span aria-hidden="true">↗</span></div>
+                <div class="mode-label"><svg class="mode-icon" aria-hidden="true"><use href="#icon-quiz"/></svg><div><h2>POKÉMON QUIZ</h2><p>Demuestra lo que sabes de Pokémon.</p></div></div>
+                <div class="mode-landscape" aria-hidden="true"><img class="scene-pokemon" src="recursos/pokemon/25.png" alt="" width="96" height="96"><span class="scene-question">?</span></div>
+                <span class="mode-action">JUGAR <span aria-hidden="true">▶</span></span>
+            </a>
+        </article>
+    </section>
+</main>
+</body>
+</html>
