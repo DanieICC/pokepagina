@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17394c">
+    <meta name="description" content="Forma un equipo de tres Pokémon y combate contra la computadora.">
+    <title>Batalla Pokémon · Poké Estación</title>
+    <link rel="stylesheet" href="diseño.css">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="mejoras.css">
+    <script src="api.js" defer></script>
+    <script src="enlace4.js" defer></script>
+    <script src="tema.js" defer></script>
+</head>
+<body class="pokemon-world section-page theme-battle">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="icon-battle" viewBox="0 0 64 64"><path d="m9 7 14 4 29 36-9 7L14 20z" fill="#e1edff"/><path d="m55 7-14 4L12 47l9 7 29-34z" fill="#fff"/><path d="m7 41 16 15m34-15L41 56" stroke="#ffe263" stroke-width="8"/></symbol>
+    <symbol id="icon-ball" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="white"/><path d="M7 32a25 25 0 0 1 50 0z" fill="#fa5b4d"/><path d="M7 32h50"/><circle cx="32" cy="32" r="9" fill="white"/></symbol>
+</defs></svg>
+<div class="play-container">
+    <header class="menu-heading">
+        <a class="site-logo" href="index.html" aria-label="Poké Estación, volver al menú"><span>POKÉ</span> ESTACIÓN</a>
+        <button class="menu-emblem pattern-toggle" type="button" data-pattern-toggle aria-pressed="true" aria-label="Desactivar patrón de Poké Balls"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-ball"/></svg></button>
+    </header>
+    <nav class="play-nav" aria-label="Navegación principal">
+        <a href="index.html">← Menú</a><a href="enlace1.html">Pokédex</a><a href="enlace2.html">Siluetas</a><a href="enlace3.html">Pistas</a><a href="enlace4.html" aria-current="page">Batalla</a><a href="enlace5.html">Quiz</a>
+    </nav>
+    <main id="contenido">
+        <section class="play-card" aria-labelledby="game-title">
+            <div class="play-meta">COMBATE 3 VS 3 · SIN OBJETOS</div>
+            <div class="play-heading"><svg aria-hidden="true"><use href="#icon-battle"/></svg><div><h1 id="game-title">Batalla Pokémon</h1><p>Elige tres integrantes y vence al equipo rival.</p></div></div>
+            <div class="play-content">
+                <section id="battleSetup" aria-labelledby="draft-title">
+                    <h2 id="draft-title" class="battle-section-title">Forma tu equipo</h2>
+                    <p>Se sortearán seis Pokémon del repertorio. Selecciona tres; la IA utilizará los otros tres. Los combates se juegan al nivel 50.</p>
+                    <p id="draftStatus" class="status" role="status" aria-live="polite">Preparando las seis opciones…</p>
+                    <div id="draftGrid" class="draft-grid" aria-label="Seis Pokémon disponibles"></div>
+                    <div class="draft-footer"><span class="score">Seleccionados: <strong id="selectedCount">0</strong>/3</span><button class="button" id="startBattle" type="button" disabled>Comenzar combate</button></div>
+                </section>
+                <section id="battleArena" hidden aria-label="Campo de batalla">
+                    <div class="battle-topline"><span id="turnNumber">Turno 1</span><span id="weatherLabel">Clima: normal</span></div>
+                    <div class="battle-field">
+                        <article class="fighter-card player-fighter" id="playerFighter" aria-label="Tu Pokémon"></article>
+                        <div class="battle-vs" aria-hidden="true">VS</div>
+                        <article class="fighter-card enemy-fighter" id="enemyFighter" aria-label="Pokémon rival"></article>
+                    </div>
+                    <p id="battleStatus" class="status" role="status" aria-live="polite">El combate está listo.</p>
+                    <section class="battle-controls" aria-labelledby="move-title">
+                        <h2 id="move-title" class="battle-section-title">Movimientos</h2>
+                        <div id="moveButtons" class="move-grid"></div>
+                    </section>
+                    <section class="battle-controls" aria-labelledby="switch-title">
+                        <h2 id="switch-title" class="battle-section-title">Cambiar Pokémon</h2>
+                        <div id="switchButtons" class="switch-row"></div>
+                    </section>
+                    <section class="battle-teams">
+                        <div><h3>Tu equipo</h3><div id="playerTeamMini" class="team-mini"></div></div>
+                        <div><h3>Equipo rival</h3><div id="enemyTeamMini" class="team-mini"></div></div>
+                    </section>
+                    <div class="battle-log-wrap"><h2 class="battle-section-title">Registro del combate</h2><ol id="battleLog" class="battle-log" aria-live="polite"></ol></div>
+                    <button class="button secondary" id="newBattle" type="button" hidden>Volver a elegir equipos</button>
+                </section>
+            </div>
+        </section>
+        <details class="game-help"><summary>Reglas y mecánicas</summary><p>Se juega un combate individual por turnos dentro de una partida 3 contra 3. Los movimientos consumen PP, respetan potencia, precisión, categoría, prioridad, STAB y efectividad de tipos. Se calculan estadísticas de nivel 50 a partir de los valores base, EV, IV y naturaleza del repertorio.</p><p>No se utilizan objetos, Megaevolución, movimientos Z, Teracristalización ni Dinamax. Es una adaptación simplificada para navegador, no una reproducción exacta de todas las reglas internas de Pokémon Showdown.</p></details>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17394c">
+    <meta name="description" content="Adivina un Pokémon comparando su generación, tipos, altura, peso y estadísticas.">
+    <title>Adivina por pistas · Poké Estación</title>
+    <link rel="stylesheet" href="diseño.css">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="mejoras.css">
+    <script src="api.js" defer></script>
+    <script src="enlace3.js" defer></script>
+    <script src="tema.js" defer></script>
+</head>
+<body class="pokemon-world section-page theme-clues">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="icon-clue" viewBox="0 0 64 64"><circle cx="27" cy="26" r="19" fill="#adf1e7"/><path d="m42 42 14 14" stroke="currentColor" stroke-width="10"/><path d="M20 21c0-10 18-10 16 0-1 5-9 4-9 10" fill="none"/><circle cx="27" cy="37" r="1"/></symbol>
+    <symbol id="icon-ball" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="white"/><path d="M7 32a25 25 0 0 1 50 0z" fill="#fa5b4d"/><path d="M7 32h50"/><circle cx="32" cy="32" r="9" fill="white"/></symbol>
+</defs></svg>
+<div class="play-container">
+    <header class="menu-heading">
+        <a class="site-logo" href="index.html" aria-label="Poké Estación, volver al menú"><span>POKÉ</span> ESTACIÓN</a>
+        <button class="menu-emblem pattern-toggle" type="button" data-pattern-toggle aria-pressed="true" aria-label="Desactivar patrón de Poké Balls"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-ball"/></svg></button>
+    </header>
+    <nav class="play-nav" aria-label="Navegación principal">
+        <a href="index.html">← Menú</a><a href="enlace1.html">Pokédex</a><a href="enlace2.html">Siluetas</a><a href="enlace3.html" aria-current="page">Pistas</a><a href="enlace4.html">Batalla</a><a href="enlace5.html">Quiz</a>
+    </nav>
+    <main id="contenido">
+        <section class="play-card" aria-labelledby="game-title">
+            <div class="play-meta">ADIVINA COMPARANDO DATOS</div>
+            <div class="play-heading"><svg aria-hidden="true"><use href="#icon-clue"/></svg><div><h1 id="game-title">Adivina por pistas</h1><p>Descubre el Pokémon comparando sus características.</p></div></div>
+            <div class="play-content">
+                <div class="clue-instructions">
+                    <p>Escribe un Pokémon para comparar sus datos con el objetivo oculto. Puedes seguir intentando hasta acertar.</p>
+                    <p class="hint">Verde: dato correcto. Naranja: tipo correcto, pero en otra posición. Rojo: dato distinto. En generación, altura, peso y estadísticas, la flecha apunta hacia el dato secreto: ← significa que el secreto es menor; → significa que es mayor. El signo = indica que coincide.</p>
+                </div>
+                <form id="clueForm" novalidate>
+                    <label for="clueInput">Nombre del Pokémon</label>
+                    <div class="search-row"><input id="clueInput" name="pokemon" type="text" placeholder="Ej. pikachu, charizard o flabébé" autocomplete="off" maxlength="60" list="cluePokemonSuggestions" aria-describedby="clueHint"><button class="button" id="clueGuess" type="submit">Comparar</button></div><datalist id="cluePokemonSuggestions"></datalist>
+                    <p class="hint" id="clueHint">Se aceptan Pokémon de cualquier generación. Al escribir letras aparecerán sugerencias de nombres.</p>
+                </form>
+                <p id="clueStatus" class="status" role="status" aria-live="polite">Preparando un Pokémon al azar…</p>
+                <div class="game-tools"><button class="button secondary" id="newClueGame" type="button" disabled>Nuevo Pokémon</button></div>
+                <div class="guess-table-wrap" id="guessTableWrap" hidden>
+                    <table class="guess-table" aria-label="Comparación de datos de los Pokémon">
+                        <thead><tr><th>Pokémon</th><th>Gen.</th><th>Tipo 1</th><th>Tipo 2</th><th>Altura</th><th>Peso</th><th>PS</th><th>Ataque</th><th>Defensa</th><th>At. Esp.</th><th>Def. Esp.</th><th>Velocidad</th></tr></thead>
+                        <tbody id="guessRows"></tbody>
+                    </table>
+                </div>
+                <div class="legend" aria-label="Leyenda de comparación"><span class="legend-item is-good">Correcto / =</span><span class="legend-item is-close">Tipo en otra posición</span><span class="legend-item is-bad">Incorrecto</span><span class="legend-item arrow-legend">← El secreto es menor</span><span class="legend-item arrow-legend">El secreto es mayor →</span></div>
+            </div>
+        </section>
+        <details class="game-help"><summary>¿Cómo se juega?</summary><p>La página elige un Pokémon al azar. Cada intento agrega una fila con los datos del Pokémon ingresado. Compara generación, tipos, altura, peso y estadísticas base hasta encontrar el objetivo.</p><p>En los tipos, naranja significa que el tipo sí pertenece al Pokémon objetivo, pero está colocado en la casilla equivocada. En los valores numéricos y la generación, las flechas apuntan hacia el valor secreto: ← es menor que tu intento y → es mayor que tu intento.</p></details>
+    </main>
+</div>
+</body>
+</html>

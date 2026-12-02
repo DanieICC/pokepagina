@@ -1,0 +1,264 @@
+/* Mejoras y componentes de los tres juegos. Se carga después de los CSS originales. */
+
+/* La marca del encabezado regresa al menú; la Poké Ball controla el patrón animado. */
+.menu-heading .site-logo {
+    display: block;
+    text-decoration: none;
+    transform: rotate(-3deg) scale(1);
+    transform-origin: center;
+    transition: transform .16s ease, filter .16s ease;
+}
+.menu-heading .site-logo:hover {
+    transform: rotate(-3deg) scale(1.07);
+}
+.menu-heading .site-logo:active {
+    transform: rotate(-3deg) scale(.94);
+    filter: grayscale(.4) saturate(.45) brightness(.88);
+}
+.play-nav { flex-wrap: wrap; }
+.pattern-toggle {
+    appearance: none;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    line-height: 0;
+    cursor: pointer;
+    transition: transform .16s ease, filter .16s ease;
+}
+.pattern-toggle:hover { transform: rotate(10deg) scale(1.1); }
+.pattern-toggle:active { transform: rotate(10deg) scale(.92); filter: grayscale(.45); }
+.pattern-toggle:focus-visible { outline: 4px solid #fff47a; outline-offset: 5px; }
+.pokemon-world.pattern-hidden::after {
+    opacity: 0;
+    visibility: hidden;
+    animation: none;
+    will-change: auto;
+}
+
+/* Ficha completa de la Pokédex. */
+.pokemon-data-section {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 2px solid #81a2ba;
+}
+.pokemon-data-section h3 {
+    margin: 0 0 12px;
+    color: #fff;
+    font: 400 20px Impact, 'Arial Black', sans-serif;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+}
+.ability-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ability-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 125px;
+    padding: 8px 11px;
+    color: #10213b;
+    background: #f5f7ee;
+    border: 2px solid #10213b;
+    font-size: 13px;
+    font-weight: 800;
+}
+.ability-list small { color: #566775; font-size: 10px; font-weight: 650; }
+.base-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.base-stats > div { background: #10213b; border: 1px solid #7d9caf; padding: 9px; }
+.base-stats dt { color: #ccdae5; font-size: 11px; }
+.base-stats dd { color: var(--mode-color); font-size: 16px; }
+.overview-stats { margin-bottom: 5px; }
+
+/* Colores para los dieciocho tipos de Pokémon. */
+.section-page .types .type {
+    min-width: 86px;
+    padding: 6px 9px;
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 0;
+    box-shadow: inset 1px 1px 1px #0003;
+    color: #fff;
+    text-align: center;
+    font: 800 10px/1.35 'Segoe UI', Arial, sans-serif;
+    letter-spacing: .35px;
+    text-shadow: 0 1px 1px #0007;
+}
+.type-normal { background: #92979d !important; border-color: #686e74 !important; }
+.type-fire { background: #e95b32 !important; border-color: #a8391c !important; }
+.type-water { background: #4f83bd !important; border-color: #294e7b !important; }
+.type-electric { background: #e2c72d !important; border-color: #8a7410 !important; color: #24200b !important; text-shadow: none !important; }
+.type-grass { background: #63a947 !important; border-color: #3e712b !important; }
+.type-ice { background: #78bfc8 !important; border-color: #4b8d96 !important; color: #152f36 !important; text-shadow: none !important; }
+.type-fighting { background: #b34b45 !important; border-color: #712b27 !important; }
+.type-poison { background: #8a4b9a !important; border-color: #572d63 !important; }
+.type-ground { background: #b79a55 !important; border-color: #78602c !important; color: #2d2410 !important; text-shadow: none !important; }
+.type-flying { background: #849dd0 !important; border-color: #536a9e !important; color: #1a2946 !important; text-shadow: none !important; }
+.type-psychic { background: #d66ca5 !important; border-color: #99436f !important; }
+.type-bug { background: #799c31 !important; border-color: #4d661c !important; }
+.type-rock { background: #8c8052 !important; border-color: #5b5130 !important; }
+.type-ghost { background: #655b87 !important; border-color: #39314e !important; }
+.type-dragon { background: #6245b0 !important; border-color: #392d69 !important; }
+.type-dark { background: #45454a !important; border-color: #242428 !important; }
+.type-steel { background: #8b9ba8 !important; border-color: #596975 !important; color: #1d2a32 !important; text-shadow: none !important; }
+.type-fairy { background: #d98fb8 !important; border-color: #a95d88 !important; color: #3c1b2e !important; text-shadow: none !important; }
+
+/* Enlace 3: comparación de pistas. */
+.clue-instructions { padding: 10px 12px; margin-bottom: 17px; border: 1px solid #718fa3; background: #183149; }
+.clue-instructions p { margin: 0 0 8px; font-size: 13px; }
+.clue-instructions p:last-child { margin-bottom: 0; }
+.guess-table-wrap { width: 100%; margin-top: 18px; overflow-x: auto; border: 2px solid var(--outline); background: #12283d; }
+.guess-table { width: 100%; min-width: 1000px; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+.guess-table th {
+    padding: 8px 5px;
+    color: #fff;
+    background: #10213b;
+    font-size: 10px;
+    line-height: 1.25;
+    text-align: center;
+}
+.guess-table td { padding: 7px 4px; color: #172532; text-align: center; font-size: 11px; font-weight: 800; overflow-wrap: anywhere; }
+.guess-table td:first-child { min-width: 120px; }
+.guess-cell { min-width: 62px; }
+.guess-cell span { display: block; }
+.guess-cell small { display: block; margin-top: 2px; font-size: 14px; font-weight: 900; }
+.guess-cell .comparison-arrow { font-size: 11px; line-height: 1.15; letter-spacing: -.2px; white-space: normal; }
+.guess-cell .comparison-equal { font-size: 15px; }
+.is-good { background: #69c47b !important; color: #103b1c !important; }
+.is-close { background: #edb34e !important; color: #51340b !important; }
+.is-bad { background: #df7777 !important; color: #4d1111 !important; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.legend-item { padding: 5px 9px; border: 1px solid #10213b; font-size: 10px; font-weight: 800; }
+.arrow-legend { background: #e5edf4; color: #173247; }
+
+/* Enlace 4: selección del equipo y campo de batalla. */
+.battle-section-title {
+    margin: 12px 0 10px;
+    color: #fff;
+    font: 400 21px Impact, 'Arial Black', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+.draft-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 15px; }
+.team-option {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px;
+    border: 2px solid #7d9caf;
+    border-radius: 0;
+    color: #fff;
+    background: #10213b;
+    text-align: left;
+}
+.team-option:hover:not(:disabled) { border-color: #ffe257; background: #183654; }
+.team-option.is-selected { border: 3px solid #8be49b; background: #1d513d; }
+.team-option:disabled:not(.is-selected) { opacity: .42; }
+.team-option img { width: 72px; height: 72px; object-fit: contain; image-rendering: pixelated; }
+.team-option-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.team-option-info strong { font-size: 13px; }
+.team-option-info small { color: #d1e0e9; font-size: 10px; line-height: 1.3; }
+.team-option > b { grid-column: 1 / -1; justify-self: end; color: #ffe257; font-size: 10px; letter-spacing: .5px; }
+.draft-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 17px; }
+.battle-topline { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 8px 10px; background: #10213b; color: #fff; font-size: 12px; font-weight: 800; }
+.battle-field { display: grid; grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr); align-items: center; gap: 8px; }
+.fighter-card { min-width: 0; padding: 10px; border: 2px solid #10213b; background: #e8eddf; color: #172b39; text-align: center; }
+.enemy-fighter { background: #f3e1dd; }
+.player-fighter { background: #dcebe2; }
+.fighter-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 5px; text-align: left; }
+.fighter-heading strong { font-size: 13px; }
+.fighter-heading span, .fighter-card > small { font-size: 10px; }
+.fighter-card > small { display: block; margin-top: 4px; text-align: left; }
+.fighter-sprite { display: block; width: min(100%, 150px); height: 140px; margin: 0 auto; object-fit: contain; image-rendering: pixelated; }
+.fighter-types { justify-content: center; margin: 7px 0 0; }
+.fighter-types .type { min-width: 58px; padding: 3px 5px; font-size: 9px; }
+.battle-vs { color: #ffe257; font: 900 17px Impact, sans-serif; text-align: center; text-shadow: 1px 2px #10213b; }
+.hp-track { height: 9px; margin: 5px 0; border: 1px solid #10213b; background: #c6cecb; overflow: hidden; }
+.hp-fill { display: block; height: 100%; background: #58b86d; transition: width .2s ease; }
+.hp-fill.medium { background: #e4b84c; }
+.hp-fill.low { background: #d95d5d; }
+.battle-controls { margin-top: 13px; }
+.move-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.move-button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-height: 58px;
+    padding: 9px 11px;
+    border: 2px solid #10213b;
+    border-radius: 0;
+    background: #ffe9a1;
+    color: #172b39;
+    text-align: left;
+    transform: scale(1);
+    transform-origin: center;
+    transition: transform .16s ease, filter .16s ease, box-shadow .16s ease, opacity .16s ease;
+}
+.move-button strong { font-size: 12px; }
+.move-button small { font-size: 10px; font-weight: 750; }
+.move-button:hover:not(:disabled) { transform: scale(1.035); filter: brightness(1.15); box-shadow: 0 0 0 3px #ffe25766; z-index: 1; }
+.move-button:active:not(:disabled) { transform: scale(.96); filter: brightness(1.2) saturate(.65); }
+.move-button.is-pressed { animation: move-press-feedback .95s ease-out both; }
+@keyframes move-press-feedback {
+    0% { transform: scale(.96); filter: brightness(1.2) saturate(.55); opacity: .72; }
+    100% { transform: scale(.98); filter: brightness(1.13) saturate(.58); opacity: .82; }
+}
+.move-button:disabled { opacity: .48; }
+.switch-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch-button { padding: 7px 10px; border: 1px solid #8eacc0; background: #10213b; color: #fff; font-size: 11px; font-weight: 700; }
+.switch-button:hover:not(:disabled) { background: #274765; }
+.battle-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; padding-top: 13px; border-top: 1px solid #7190a6; }
+.battle-teams h3 { margin: 0 0 6px; color: #fff; font-size: 12px; }
+.team-mini { display: flex; gap: 7px; color: #8be49b; font-size: 18px; }
+.team-dot.fainted { color: #e77f7f; }
+.team-dot.active { text-shadow: 0 0 6px #ffe257; }
+.battle-log-wrap { margin-top: 18px; padding: 12px; border: 1px solid #7190a6; background: #10213b; }
+.battle-log-wrap .battle-section-title { margin-top: 0; }
+.battle-log { display: flex; flex-direction: column; gap: 5px; margin: 0; padding-left: 19px; color: #dce7f0; font-size: 11px; }
+
+/* Enlace 5: preguntas de opción múltiple. */
+.quiz-topline { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 8px; }
+.quiz-question { padding: 15px; margin-top: 12px; border: 2px solid #10213b; background: #182f49; }
+.quiz-question .eyebrow { margin: 0 0 9px; color: #f5d77b; text-transform: uppercase; font-size: 10px; font-weight: 800; }
+.quiz-question h2 { margin: 0 0 15px; color: #fff; font-size: 18px; line-height: 1.35; }
+.quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.quiz-option { min-height: 46px; padding: 9px; border: 2px solid #10213b; background: #f5f2e7; color: #203345; font-size: 13px; font-weight: 800; text-align: left; }
+.quiz-option:hover:not(:disabled) { background: #fff1b6; }
+.quiz-option.is-correct { background: #69c47b; color: #103b1c; border-color: #246539; }
+.quiz-option.is-wrong { background: #df7777; color: #4d1111; border-color: #8e3131; }
+.answer-feedback { min-height: 24px; margin: 12px 0 0; padding: 8px; color: #fff; font-size: 12px; line-height: 1.45; }
+.answer-feedback.is-correct { background: #1d513d; }
+.answer-feedback.is-wrong { background: #6b2e37; }
+
+@media (max-width: 640px) {
+    .base-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .guess-table { min-width: 940px; }
+    .draft-grid { grid-template-columns: minmax(0, 1fr); }
+    .team-option { grid-template-columns: 68px minmax(0, 1fr); }
+    .team-option img { width: 64px; height: 64px; }
+    .draft-footer { flex-direction: column; align-items: stretch; }
+    .draft-footer .button { width: 100%; }
+    .battle-field { grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 4px; }
+    .fighter-card { padding: 7px 5px; }
+    .fighter-heading { flex-direction: column; gap: 1px; }
+    .fighter-heading strong { font-size: 11px; }
+    .fighter-sprite { height: 100px; }
+    .fighter-card > small { font-size: 9px; }
+    .battle-vs { font-size: 13px; }
+    .move-grid, .quiz-options { grid-template-columns: minmax(0, 1fr); }
+    .battle-teams { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-heading .site-logo, .pattern-toggle, .hp-fill, .move-button { transition: none !important; animation: none !important; }
+}

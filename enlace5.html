@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17394c">
+    <meta name="description" content="Responde cinco preguntas aleatorias sobre datos, habilidades y movimientos Pokémon.">
+    <title>Pokémon Quiz · Poké Estación</title>
+    <link rel="stylesheet" href="diseño.css">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="mejoras.css">
+    <script src="api.js" defer></script>
+    <script src="enlace5.js" defer></script>
+    <script src="tema.js" defer></script>
+</head>
+<body class="pokemon-world section-page theme-quiz">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="icon-quiz" viewBox="0 0 64 64"><path d="M13 7h38v50H13z" fill="#fff5bc"/><path d="m20 20 4 4 7-8m-11 20 4 4 7-8m5-10h9m-9 16h9M20 49h25" fill="none"/></symbol>
+    <symbol id="icon-ball" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="white"/><path d="M7 32a25 25 0 0 1 50 0z" fill="#fa5b4d"/><path d="M7 32h50"/><circle cx="32" cy="32" r="9" fill="white"/></symbol>
+</defs></svg>
+<div class="play-container">
+    <header class="menu-heading">
+        <a class="site-logo" href="index.html" aria-label="Poké Estación, volver al menú"><span>POKÉ</span> ESTACIÓN</a>
+        <button class="menu-emblem pattern-toggle" type="button" data-pattern-toggle aria-pressed="true" aria-label="Desactivar patrón de Poké Balls"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-ball"/></svg></button>
+    </header>
+    <nav class="play-nav" aria-label="Navegación principal">
+        <a href="index.html">← Menú</a><a href="enlace1.html">Pokédex</a><a href="enlace2.html">Siluetas</a><a href="enlace3.html">Pistas</a><a href="enlace4.html">Batalla</a><a href="enlace5.html" aria-current="page">Quiz</a>
+    </nav>
+    <main id="contenido">
+        <section class="play-card" aria-labelledby="game-title">
+            <div class="play-meta">20 PREGUNTAS · 5 ALEATORIAS POR PARTIDA</div>
+            <div class="play-heading"><svg aria-hidden="true"><use href="#icon-quiz"/></svg><div><h1 id="game-title">Pokémon Quiz</h1><p>¿Cuánto sabes de Pokémon?</p></div></div>
+            <div class="play-content">
+                <div class="quiz-topline"><span id="questionCounter">Preparando partida…</span><span class="score">Aciertos: <strong id="quizScore">0</strong>/5</span></div>
+                <p id="quizStatus" class="status" role="status" aria-live="polite">Cargando preguntas…</p>
+                <section id="quizQuestion" class="quiz-question" hidden>
+                    <p id="questionCategory" class="eyebrow"></p>
+                    <h2 id="questionText"></h2>
+                    <div id="answerOptions" class="quiz-options"></div>
+                    <p id="answerFeedback" class="answer-feedback" aria-live="polite"></p>
+                </section>
+                <div class="game-tools"><button class="button" id="nextQuestion" type="button" disabled>Siguiente pregunta</button><button class="button secondary" id="restartQuiz" type="button" hidden>Jugar otra vez</button></div>
+            </div>
+        </section>
+        <details class="game-help"><summary>Contenido de las preguntas</summary><p>Hay veinte preguntas guardadas en el código. En cada partida se seleccionan cinco sin repetir, combinando habilidades características, movimientos característicos y datos de tamaño de la Pokédex.</p></details>
+    </main>
+</div>
+</body>
+</html>
